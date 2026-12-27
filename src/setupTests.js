@@ -5,7 +5,6 @@
 import '@testing-library/jest-dom';
 
 // jsdom'da bulunmayan tarayıcı özellikleri
-jest.mock('lottie-react', () => () => null);
 window.IntersectionObserver = class {
   observe() {}
   unobserve() {}

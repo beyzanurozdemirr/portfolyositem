@@ -2,32 +2,43 @@ export const profile = {
     name: 'Beyza Nur Özdemir',
     role: 'Bilgisayar Mühendisliği Öğrencisi',
     intro:
-        'Kod yazmayı ve problem çözmeyi seven, yeni teknolojileri öğrenmeye meraklı bir öğrenciyim. Takım çalışmasına önem veriyor, yazılım projelerinde aktif rol almaktan keyif alıyorum.',
+        'Makine öğrenmesi, veri mühendisliği ve bilgisayarlı görü üzerine çalışıyorum. Verinin ham hâlinden, insanların gerçekten kullandığı bir ürüne kadar olan yolun tamamını seviyorum.',
     email: 'beyzanurozdemir2100@gmail.com',
     phone: '+90 545 943 51 11',
     github: 'https://github.com/beyzanurozdemirr',
     linkedin: 'https://www.linkedin.com/in/beyza-nur-%C3%B6zdemir-830752319/',
 };
 
-export const facts = [
-    { label: 'Üniversite', value: 'Balıkesir Üniversitesi' },
-    { label: 'Bölüm', value: 'Bilgisayar Mühendisliği' },
-    { label: 'Sınıf', value: '2. sınıf' },
-];
-
 export const about = {
-    education:
-        "Balıkesir Üniversitesi'nde Bilgisayar Mühendisliği 2. sınıf öğrencisiyim. Temel programlama, veri yapıları, algoritmalar gibi birçok alanda teorik ve uygulamalı bilgi kazandım. Üniversite hayatım boyunca çeşitli projeler geliştirerek teknik becerilerimi pekiştirdim. Aynı zamanda ekip çalışması, problem çözme ve zaman yönetimi gibi yetkinliklerimi de geliştirme fırsatı buldum.",
-    goals:
-        'Bilgisayar mühendisliği alanında teknik bilgi birikimimi, estetik bakış açımla birleştirerek kullanıcı dostu ve görsel açıdan güçlü yazılımlar geliştirmeyi hedefliyorum. Web ve mobil uygulama geliştirme alanında ilerlemek, aynı zamanda tasarım araçlarını etkin kullanarak kendi projelerimde fark yaratmak uzun vadeli hedeflerim arasında yer alıyor. Yaratıcılığı teknolojiyle buluşturan işler üretmek beni motive ediyor.',
-    hobbies:
-        'Boş zamanlarımda yaratıcı yönümü ortaya koyan aktivitelerle ilgilenmeyi severim. Özellikle Canva gibi tasarım araçlarıyla görsel içerikler hazırlamak, dijital poster ve arayüz tasarımları yapmak bana keyif veriyor. Bunun yanı sıra resim çizmek, renklerle ve formlarla oynamak zihinsel olarak beni dinlendirirken hayal gücümü de geliştiriyor.',
+    statement: "Balıkesir Üniversitesi'nde Bilgisayar Mühendisliği okuyorum. Yaptığım yazılımın iyi çalışması kadar iyi görünmesini de önemsiyorum.",
+    paragraphs: [
+        'Gömülü sistemler, prototipleme ve havacılık teknolojileri de ilgimi çekiyor.',
+        "Kod yazmadığım zamanlarda resim çiziyor, Canva'da poster ve arayüz tasarlıyorum.",
+    ],
 };
+
+export const timeline = [
+    {
+        title: 'Deneyim',
+        items: [
+            { name: 'Veri Bilimi ve Makine Öğrenmesi Stajyeri', detail: 'Lotus AI, uzaktan', year: '2026' },
+            { name: 'Tasarım ve Mühendislik Yaz Stajyeri', detail: 'Kesif R&D, Bursa', year: '2025' },
+        ],
+    },
+    {
+        title: 'Eğitim',
+        items: [
+            { name: 'Bilgisayar Mühendisliği', detail: 'Balıkesir Üniversitesi' },
+            { name: 'Python and TensorFlow for Data Science', detail: 'BTK Akademi' },
+            { name: 'CCNA: Introduction to Networks', detail: 'Cisco Networking Academy' },
+        ],
+    },
+];
 
 export const sections = [
     { id: 'home', label: 'Ana Sayfa' },
-    { id: 'about', label: 'Hakkımda' },
-    { id: 'skills', label: 'Yetenekler' },
     { id: 'projects', label: 'Projeler' },
+    { id: 'skills', label: 'Yetenekler' },
+    { id: 'about', label: 'Hakkımda' },
     { id: 'contact', label: 'İletişim' },
 ];

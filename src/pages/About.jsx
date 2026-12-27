@@ -1,110 +1,90 @@
 import React from 'react';
 import styled from 'styled-components';
-import { FaBullseye, FaPalette, FaUserGraduate } from 'react-icons/fa';
-import { Container, Reveal, Section, SectionTitle, glass, glassHover } from '../components/ui';
-import { about, facts, profile } from '../data/profile';
+import { Container, Reveal, Section, SectionTitle } from '../components/ui';
+import { about, profile, timeline } from '../data/profile';
 
 const Grid = styled.div`
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
   align-items: start;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(2rem, 5vw, 5rem);
   margin-top: clamp(2rem, 4vw, 3.5rem);
 
   @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); }
 `;
 
-const Profile = styled.figure`
-  ${glass}
-  overflow: hidden;
+const Photo = styled.img`
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.05;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--line), var(--glow);
 
-  @media (min-width: 861px) {
-    position: sticky;
-    top: calc(var(--nav-height) + 1.5rem);
-  }
-
-  img {
-    width: 100%;
-    aspect-ratio: 1 / 1.05;
-    object-fit: cover;
-  }
-
-  @media (min-width: 560px) and (max-width: 860px) {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    align-items: center;
-  }
+  @media (max-width: 860px) { max-width: 340px; }
 `;
 
-const Facts = styled.dl`
-  padding: 0.5rem 1.5rem;
-
-  div {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0 1rem;
-    padding: 0.8rem 0;
-  }
-  div + div { border-top: 1px solid var(--line); }
-  dt { color: var(--muted); font-size: 0.95rem; }
-  dd { font-weight: 600; font-size: 0.95rem; }
+const Statement = styled.p`
+  font-size: clamp(1.25rem, 2.3vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
 `;
 
-const Cards = styled.div`
+const Paragraph = styled.p`
+  max-width: 58ch;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+`;
+
+const Columns = styled.div`
   display: grid;
-  gap: 1.25rem;
-`;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: 2.75rem;
 
-const Card = styled.article`
-  ${glass}
-  ${glassHover}
-  padding: clamp(1.4rem, 3vw, 2rem);
+  @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
 
-  h3 {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 1.3rem;
-    font-weight: 700;
+  h3 { font-size: 1.15rem; font-weight: 700; }
+  ul { margin-top: 0.75rem; }
+  li {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--line);
+    line-height: 1.45;
   }
-  svg { color: var(--accent); font-size: 1.15em; }
-  p { margin-top: 0.9rem; color: var(--muted); }
+  strong { display: block; font-weight: 600; }
+  span { color: var(--muted); font-size: 0.95rem; }
 `;
-
-const cards = [
-    { title: 'Eğitim', icon: FaUserGraduate, text: about.education },
-    { title: 'Hedefler', icon: FaBullseye, text: about.goals },
-    { title: 'Hobiler', icon: FaPalette, text: about.hobbies },
-];
 
 const About = () => (
     <Section id="about">
         <Container>
             <Reveal><SectionTitle>Hakkımda</SectionTitle></Reveal>
             <Grid>
-                <Reveal style={{ height: '100%' }}>
-                    <Profile>
-                        <img src={`${process.env.PUBLIC_URL}/avatar.jpg`} alt={profile.name} loading="lazy" />
-                        <figcaption>
-                            <Facts>
-                                {facts.map(({ label, value }) => (
-                                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-                                ))}
-                            </Facts>
-                        </figcaption>
-                    </Profile>
+                <Reveal>
+                    <Photo src={`${process.env.PUBLIC_URL}/avatar.jpg`} alt={profile.name} width="700" height="735" loading="lazy" />
                 </Reveal>
-                <Cards>
-                    {cards.map(({ title, icon: Icon, text }) => (
-                        <Reveal key={title}>
-                            <Card>
-                                <h3><Icon aria-hidden="true" /> {title}</h3>
-                                <p>{text}</p>
-                            </Card>
-                        </Reveal>
-                    ))}
-                </Cards>
+                <Reveal delay={0.08}>
+                    <Statement>{about.statement}</Statement>
+                    {about.paragraphs.map((text) => <Paragraph key={text}>{text}</Paragraph>)}
+                    <Columns>
+                        {timeline.map(({ title, items }) => (
+                            <div key={title}>
+                                <h3>{title}</h3>
+                                <ul>
+                                    {items.map(({ name, detail, year }) => (
+                                        <li key={name}>
+                                            <strong>{name}</strong>
+                                            <span>{year ? `${detail}, ${year}` : detail}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </Columns>
+                </Reveal>
             </Grid>
         </Container>
     </Section>

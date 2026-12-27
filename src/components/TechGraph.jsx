@@ -4,7 +4,7 @@ import { projects } from '../data/projects';
 
 /*
  * Kullanılan teknolojileri projelere bağlayan küçük bir ağ.
- * Tamamı data/projects.js içindeki techStack alanlarından üretilir.
+ * Tamamı data/projects.js içindeki graph alanlarından üretilir.
  */
 
 const LEFT = 30; // teknoloji sütununun x konumu (%)
@@ -15,18 +15,18 @@ const spread = (index, count) => ((index + 0.5) / count) * 100;
 
 // Çizgiler olabildiğince az kesişsin diye iki sütunu da komşularının ortalamasına göre sıralar.
 const buildGraph = () => {
-    let techs = [...new Set(projects.flatMap((p) => p.techStack))];
+    let techs = [...new Set(projects.flatMap((p) => p.graph))];
     let items = [...projects];
     for (let i = 0; i < 6; i += 1) {
         const order = techs;
         items = [...items].sort((a, b) =>
-            average(a.techStack.map((t) => order.indexOf(t))) - average(b.techStack.map((t) => order.indexOf(t))));
+            average(a.graph.map((t) => order.indexOf(t))) - average(b.graph.map((t) => order.indexOf(t))));
         const itemOrder = items;
-        const rank = (t) => average(itemOrder.flatMap((p, n) => (p.techStack.includes(t) ? [n] : [])));
+        const rank = (t) => average(itemOrder.flatMap((p, n) => (p.graph.includes(t) ? [n] : [])));
         techs = [...techs].sort((a, b) => rank(a) - rank(b));
     }
     const edges = items.flatMap((project, p) =>
-        project.techStack.map((tech) => ({
+        project.graph.map((tech) => ({
             tech,
             project: project.id,
             y1: spread(techs.indexOf(tech), techs.length),
@@ -38,7 +38,7 @@ const buildGraph = () => {
 const Wrap = styled.div`
   position: relative;
   width: 100%;
-  height: clamp(300px, 36vw, 430px);
+  height: clamp(350px, 38vw, 450px);
 `;
 
 const flow = keyframes`
@@ -189,7 +189,7 @@ const TechGraph = ({ onSelectProject }) => {
                     type="button"
                     $side="left"
                     style={{ top: `${spread(i, techs.length)}%` }}
-                    aria-label={`${tech}: ${items.filter((p) => p.techStack.includes(tech)).map((p) => p.title).join(', ')}`}
+                    aria-label={`${tech}: ${items.filter((p) => p.graph.includes(tech)).map((p) => p.title).join(', ')}`}
                     {...focusProps('tech', tech)}
                     onClick={() => setFocus({ type: 'tech', id: tech })}
                 >
@@ -203,12 +203,13 @@ const TechGraph = ({ onSelectProject }) => {
                     $side="right"
                     style={{ top: `${spread(i, items.length)}%` }}
                     {...focusProps('project', project.id)}
+                    aria-label={project.title}
                     onClick={(e) => {
                         e.preventDefault();
                         onSelectProject(project.id);
                     }}
                 >
-                    {project.title}
+                    {project.shortTitle}
                 </ProjectNode>
             ))}
         </Wrap>

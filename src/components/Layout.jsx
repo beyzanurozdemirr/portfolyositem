@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import Background from './Background';
 import Navigation from './Navigation';
@@ -19,32 +19,17 @@ const Footer = styled.footer`
 
 const scrollToId = (id) => document.getElementById(id)?.scrollIntoView();
 
+const selectProject = (id) => {
+    scrollToId(id);
+    document.getElementById(id)?.focus({ preventScroll: true });
+};
+
 const Layout = () => {
-    const [showAllProjects, setShowAllProjects] = useState(false);
-    const [target, setTarget] = useState(null);
-
-    // Ağdan seçilen proje gizliyse önce listeyi açar, sonra karta gider
-    const selectProject = (id) => {
-        setShowAllProjects(true);
-        setTarget({ id });
-    };
-
-    useEffect(() => {
-        if (!target) return;
-        scrollToId(target.id);
-        document.getElementById(target.id)?.focus({ preventScroll: true });
-    }, [target]);
-
     // Sayfa #projects gibi bir bağlantıyla açıldığında ilgili bölüme gider
     useEffect(() => {
         const id = window.location.hash.slice(1);
         if (id) scrollToId(id);
     }, []);
-
-    const toggleProjects = () => {
-        if (showAllProjects) scrollToId('projects');
-        setShowAllProjects(!showAllProjects);
-    };
 
     return (
         <>
@@ -52,9 +37,9 @@ const Layout = () => {
             <Navigation />
             <main>
                 <Home onSelectProject={selectProject} />
-                <About />
+                <Projects />
                 <Skills />
-                <Projects showAll={showAllProjects} onToggle={toggleProjects} />
+                <About />
                 <Contact />
             </main>
             <Footer>

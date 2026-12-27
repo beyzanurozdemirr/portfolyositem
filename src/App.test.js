@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import App from './App';
 import { buildMailto } from './components/ContactForm';
 import { profile } from './data/profile';
@@ -12,15 +12,14 @@ test('isim ve bütün bölümler görünür', () => {
   });
 });
 
-test('gizli projeler düğmeyle açılır ve kapanır', () => {
+test('her proje görünür ve yalnızca açık depolar GitHub bağlantısı verir', () => {
   render(<App />);
-  const hidden = projects.find((p) => !p.featured);
-  const heading = () => screen.queryByRole('heading', { name: hidden.title });
-  expect(heading()).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Daha Fazla Göster' }));
-  expect(heading()).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('button', { name: 'Daha Az Göster' }));
-  expect(heading()).toBeNull();
+  projects.forEach(({ title, github }) => {
+    expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+    const link = screen.queryByRole('link', { name: `${title}, GitHub` });
+    if (github) expect(link).toHaveAttribute('href', github);
+    else expect(link).toBeNull();
+  });
 });
 
 test('form, girilen bilgilerle bir e-posta hazırlar', () => {

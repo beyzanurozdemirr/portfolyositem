@@ -20,4 +20,4 @@ npm run build    # yayın sürümü (build/ klasörü)
 | Yetenekler | `src/data/skills.js` |
 | Renk paleti | `src/styles/GlobalStyle.js` |
 
-Ana sayfadaki teknoloji ağı, `projects.js` içindeki `techStack` alanlarından kendiliğinden çizilir.
+Ana sayfadaki teknoloji ağı, `projects.js` içindeki `graph` alanlarından kendiliğinden çizilir.
