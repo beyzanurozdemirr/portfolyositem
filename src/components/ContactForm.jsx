@@ -1,201 +1,93 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
-import { motion } from 'framer-motion';
+import { FaPaperPlane } from 'react-icons/fa';
+import { PrimaryButton, glass } from './ui';
+import { profile } from '../data/profile';
 
-const PageTitle = styled.h1`
-  color: #a67c52;
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 2rem;
+const Form = styled.form`
+  ${glass}
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+
+  h3 { font-size: 1.3rem; font-weight: 700; }
+`;
+
+const Field = styled.label`
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.95rem;
   font-weight: 600;
 
-  @media (max-width: 480px) {
-    font-size: 1.8rem;
-    margin-bottom: 1.5rem;
+  input, textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #6B6485;
+    border-radius: 10px;
+    background: rgba(21, 21, 29, 0.6);
+    font-size: 1rem;
+    font-weight: 400;
+    transition: border-color 0.25s, box-shadow 0.25s;
   }
-`;
+  textarea { min-height: 150px; resize: vertical; }
 
-const FormContainer = styled(motion.div)`
-  width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 2rem;
-  background: rgba(245, 245, 220, 0.3);
-  border-radius: 16px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-
-  @media (max-width: 480px) {
-    padding: 1rem;
-    border-radius: 12px;
-  }
-`;
-
-const Form = styled(motion.form)`
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  width: 100%;
-`;
-
-const Input = styled.input`
-  width: 100%;
-  padding: 1rem;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid rgba(139, 69, 19, 0.3);
-  border-radius: 8px;
-  color: #4a3b31;
-  font-size: 1rem;
-  box-shadow: inset 1px 1px 5px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-
-  &:focus {
+  input:focus, textarea:focus {
     outline: none;
-    border-color: #8fbc8f;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 0 8px #8fbc8f88;
-  }
-
-  &::placeholder {
-    color: rgba(139, 69, 19, 0.6);
-    font-style: italic;
-  }
-
-  @media (max-width: 480px) {
-    font-size: 0.9rem;
-    padding: 0.8rem;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35);
   }
 `;
 
-const TextArea = styled(Input).attrs({ as: 'textarea' })`
-  resize: vertical;
-  min-height: 150px;
+const Status = styled.p`
+  color: var(--accent-soft);
+  font-size: 0.95rem;
 
-  @media (max-width: 480px) {
-    min-height: 120px;
-  }
+  &:empty { display: none; }
+  a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 `;
 
-const SubmitButton = styled(motion.button)`
-  background: ${({ disabled }) => (disabled ? '#a9c2a9' : '#8fbc8f')};
-  color: #f5f5dc;
-  border: none;
-  padding: 1rem;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: ${({ disabled }) => (disabled ? 'not-allowed' : 'pointer')};
-  transition: all 0.3s ease;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  box-shadow: ${({ disabled }) =>
-    disabled ? 'none' : '0 4px 15px rgba(143, 188, 143, 0.5)'};
+const emptyForm = { name: '', email: '', message: '' };
 
-  &:hover {
-    background: ${({ disabled }) => (disabled ? '#a9c2a9' : '#556b2f')};
-  }
-
-  @media (max-width: 480px) {
-    font-size: 0.9rem;
-    padding: 0.8rem;
-  }
-`;
-
-const StatusMessage = styled.p`
-  margin-top: 1rem;
-  font-weight: 600;
-  text-align: center;
-  color: ${({ success }) => (success ? '#3a7d44' : '#b33a3a')};
-`;
+export const buildMailto = ({ name, email, message }) => {
+    const subject = encodeURIComponent(`Portföy sitesinden mesaj: ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    return `mailto:${profile.email}?subject=${subject}&body=${body}`;
+};
 
 const ContactForm = () => {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        message: '',
-    });
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [status, setStatus] = useState(null); // null | 'success' | 'error'
+    const [formData, setFormData] = useState(emptyForm);
+    const [opened, setOpened] = useState(false);
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({
-            ...prev,
-            [name]: value,
-        }));
-        setStatus(null); // reset status on input change
+    const handleChange = ({ target: { name, value } }) => {
+        setFormData((prev) => ({ ...prev, [name]: value }));
+        setOpened(false);
     };
 
-    const handleSubmit = async (e) => {
+    // Sitenin sunucusu yok; mesaj, ziyaretçinin kendi e-posta uygulamasında hazır açılır.
+    const handleSubmit = (e) => {
         e.preventDefault();
-        setIsSubmitting(true);
-        setStatus(null);
-
-        try {
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-            setStatus('success');
-            setFormData({
-                name: '',
-                email: '',
-                message: '',
-            });
-        } catch (error) {
-            setStatus('error');
-        } finally {
-            setIsSubmitting(false);
-        }
+        window.location.href = buildMailto(formData);
+        setOpened(true);
     };
+
+    const field = (name) => ({ name, value: formData[name], onChange: handleChange, required: true });
 
     return (
-        <>
-            <PageTitle>İletişim Formu</PageTitle>
-            <FormContainer
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-            >
-                <Form onSubmit={handleSubmit}>
-                    <Input
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="İsim"
-                        required
-                    />
-                    <Input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="E-posta"
-                        required
-                    />
-                    <TextArea
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="Mesajınızı buraya yazınız..."
-                        required
-                    />
-                    <SubmitButton
-                        type="submit"
-                        disabled={isSubmitting}
-                        whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-                        whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-                    >
-                        {isSubmitting ? 'Gönderiliyor...' : 'Gönder'}
-                    </SubmitButton>
-                </Form>
-                {status === 'success' && (
-                    <StatusMessage success>Mesajınız başarıyla gönderildi!</StatusMessage>
+        <Form onSubmit={handleSubmit}>
+            <h3>İletişim Formu</h3>
+            <Field>İsim<input type="text" autoComplete="name" {...field('name')} /></Field>
+            <Field>E-posta<input type="email" autoComplete="email" {...field('email')} /></Field>
+            <Field>Mesaj<textarea {...field('message')} /></Field>
+            <PrimaryButton type="submit"><FaPaperPlane aria-hidden="true" /> E-posta olarak gönder</PrimaryButton>
+            <Status role="status">
+                {opened && (
+                    <>
+                        Mesajın e-posta uygulamanda hazır, göndermeyi oradan tamamla. Uygulama açılmadıysa{' '}
+                        <a href={`mailto:${profile.email}`}>{profile.email}</a> adresine yazabilirsin.
+                    </>
                 )}
-                {status === 'error' && (
-                    <StatusMessage>Bir hata oluştu. Lütfen tekrar deneyin.</StatusMessage>
-                )}
-            </FormContainer>
-
-        </>
+            </Status>
+        </Form>
     );
 };
 
