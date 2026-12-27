@@ -57,7 +57,6 @@ const Brand = styled.a`
     height: 38px;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center 30%;
     box-shadow: 0 0 0 1px var(--bg), 0 0 0 2.5px var(--accent);
   }
 `;
@@ -183,7 +182,7 @@ const Navigation = () => {
         <Header $solid={scrolled || open} ref={headerRef}>
             <Bar as="nav" aria-label="Ana menü">
                 <Brand href="#home" onClick={() => setOpen(false)}>
-                    <img src={`${process.env.PUBLIC_URL}/avatar.jpg`} alt="" />
+                    <img src={`${process.env.PUBLIC_URL}/avatar-small.jpg`} alt="" />
                     {profile.name}
                 </Brand>
                 <DesktopLinks>{renderLinks(false)}</DesktopLinks>

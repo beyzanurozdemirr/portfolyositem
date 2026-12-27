@@ -27,7 +27,6 @@ const Profile = styled.figure`
     width: 100%;
     aspect-ratio: 1 / 1.05;
     object-fit: cover;
-    object-position: center 22%;
   }
 
   @media (min-width: 560px) and (max-width: 860px) {
