@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
 import { FaPaperPlane } from 'react-icons/fa';
-import { PrimaryButton, glass } from './ui';
+import { Magnetic, PrimaryButton, glass } from './ui';
 import { profile } from '../data/profile';
 
 const Form = styled.form`
@@ -22,9 +22,9 @@ const Field = styled.label`
   input, textarea {
     width: 100%;
     padding: 0.85rem 1rem;
-    border: 1px solid #6A5FA8;
+    border: 1px solid #6F6A86;
     border-radius: 10px;
-    background: rgba(7, 5, 20, 0.6);
+    background: rgba(17, 17, 22, 0.7);
     font-size: 1rem;
     font-weight: 400;
     transition: border-color 0.25s, box-shadow 0.25s;
@@ -34,7 +34,7 @@ const Field = styled.label`
   input:focus, textarea:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(123, 77, 255, 0.35);
+    box-shadow: 0 0 0 3px rgba(118, 86, 232, 0.35);
   }
 `;
 
@@ -78,7 +78,9 @@ const ContactForm = () => {
             <Field>İsim<input type="text" autoComplete="name" {...field('name')} /></Field>
             <Field>E-posta<input type="email" autoComplete="email" {...field('email')} /></Field>
             <Field>Mesaj<textarea {...field('message')} /></Field>
-            <PrimaryButton type="submit"><FaPaperPlane aria-hidden="true" /> E-posta olarak gönder</PrimaryButton>
+            <Magnetic strength={0.12}>
+                <PrimaryButton type="submit" style={{ flex: 1 }}><FaPaperPlane aria-hidden="true" /> E-posta olarak gönder</PrimaryButton>
+            </Magnetic>
             <Status role="status">
                 {opened && (
                     <>

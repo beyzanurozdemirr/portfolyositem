@@ -1,56 +1,62 @@
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import styled from 'styled-components';
-import Universe from './universe/Universe';
+import Cursor from './Cursor';
+import Loader from './Loader';
 import Navigation from './Navigation';
 import { Container } from './ui';
-import Home from '../pages/Home';
-import About from '../pages/About';
-import Skills from '../pages/Skills';
-import Projects from '../pages/Projects';
-import Contact from '../pages/Contact';
+import Scene from '../scene/Scene';
+import Home from '../sections/Home';
+import About from '../sections/About';
+import Skills from '../sections/Skills';
+import Projects, { goToProject } from '../sections/Projects';
+import Timeline from '../sections/Timeline';
+import Contact from '../sections/Contact';
+import { scrollTo, useSmoothScroll } from '../lib/scroll';
 import { profile } from '../data/profile';
 
-const Footer = styled.footer`
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(7, 5, 20, 0.6);
-  padding: 1.75rem 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-`;
-
-// Yandan gelen bölümler sayfayı yatay taşırmasın
+// Yandan gelen öğeler sayfayı yatay taşırmasın (clip, yapışkan sahneleri bozmaz)
 const Main = styled.main`
   overflow-x: clip;
 `;
 
-const scrollToId = (id) => document.getElementById(id)?.scrollIntoView();
-
-const selectProject = (id) => {
-    scrollToId(id);
-    document.getElementById(id)?.focus({ preventScroll: true });
-};
+const Footer = styled.footer`
+  position: relative;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: 0.95rem;
+`;
 
 const Layout = () => {
-    // Sayfa #projects gibi bir bağlantıyla açıldığında ilgili bölüme gider
+    const [ready, setReady] = useState(false);
+    const markReady = useCallback(() => setReady(true), []);
+    useSmoothScroll();
+
+    // Sayfa #projects ya da #staj-yonetim gibi bir bağlantıyla açıldığında oraya gider
     useEffect(() => {
         const id = window.location.hash.slice(1);
-        if (id) scrollToId(id);
+        if (!id) return;
+        if (document.getElementById(id)?.dataset.project) goToProject(id);
+        else scrollTo(id, { immediate: true });
     }, []);
 
     return (
         <>
-            <Universe />
+            <Loader done={ready} onTimeout={markReady} />
+            <Scene onReady={markReady} />
             <Navigation />
             <Main>
-                <Home />
-                <Projects />
-                <Skills onSelectProject={selectProject} />
+                <Home ready={ready} />
                 <About />
+                <Skills onSelectProject={goToProject} />
+                <Projects />
+                <Timeline />
                 <Contact />
             </Main>
             <Footer>
                 <Container>© {new Date().getFullYear()} {profile.name}</Container>
             </Footer>
+            <Cursor />
         </>
     );
 };

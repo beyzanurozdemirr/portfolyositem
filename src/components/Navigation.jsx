@@ -2,9 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import styled, { css } from 'styled-components';
 import { motion, AnimatePresence } from 'framer-motion';
 import { profile, sections } from '../data/profile';
-import { useScrollState } from '../hooks';
+import { useScrollState } from '../lib/useScrollState';
 
-const MOBILE = '860px';
+const MOBILE = '1080px';
 const sectionIds = sections.map(({ id }) => id);
 
 const Header = styled.header`
@@ -20,7 +20,7 @@ const Header = styled.header`
     inset: 0;
     z-index: -1;
     opacity: 0;
-    background: rgba(7, 5, 20, 0.8);
+    background: rgba(17, 17, 22, 0.78);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
     transition: opacity 0.35s;
@@ -37,10 +37,10 @@ const Bar = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 1200px;
+  max-width: 1320px;
   height: var(--nav-height);
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  padding: 0 clamp(1.25rem, 4.5vw, 4rem);
 `;
 
 const Brand = styled.a`
@@ -49,9 +49,9 @@ const Brand = styled.a`
   gap: 0.75rem;
   border-radius: 10px;
   font-family: var(--display);
-  font-size: 1.15rem;
-  font-weight: 700;
-  font-stretch: 100%;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
   white-space: nowrap;
 
   img {
@@ -125,11 +125,11 @@ const MobileMenu = styled(motion.div)`
   max-height: calc(100vh - var(--nav-height));
   overflow-y: auto;
   border-bottom: 1px solid var(--line);
-  background: rgba(7, 5, 20, 0.97);
+  background: rgba(17, 17, 22, 0.98);
 
-  @media (min-width: 861px) { display: none; }
+  @media (min-width: 1081px) { display: none; }
 
-  ul { padding: 0.75rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem; }
+  ul { padding: 0.75rem clamp(1.25rem, 4.5vw, 4rem) 1.5rem; }
 
   a {
     padding: 0.8rem 0;

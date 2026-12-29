@@ -89,7 +89,7 @@ const node = css`
     height: 11px;
     border-radius: ${({ $side }) => ($side === 'left' ? '50%' : '3px')};
     background: ${({ $side }) => ($side === 'left' ? 'var(--accent)' : 'var(--sky)')};
-    box-shadow: 0 0 0 5px rgba(123, 77, 255, ${({ $state }) => ($state === 'on' ? 0.38 : 0.16)});
+    box-shadow: 0 0 0 5px rgba(118, 86, 232, ${({ $state }) => ($state === 'on' ? 0.38 : 0.16)});
     transition: box-shadow 0.3s;
   }
 `;

@@ -1,6 +1,6 @@
 # Beyza Nur Özdemir | Portfolyo
 
-React (Create React App), styled-components, Framer Motion ve Three.js ile hazırlanmış kişisel portföy sitesi.
+React (Create React App), styled-components, Framer Motion, Three.js ve Lenis ile hazırlanmış kişisel portföy sitesi.
 
 ## Çalıştırma
 

@@ -7,7 +7,7 @@ import { projects } from './data/projects';
 test('isim ve bütün bölümler görünür', () => {
   const { container } = render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: profile.name })).toBeInTheDocument();
-  ['home', 'about', 'skills', 'projects', 'contact'].forEach((id) => {
+  ['home', 'about', 'skills', 'projects', 'timeline', 'contact'].forEach((id) => {
     expect(container.querySelectorAll(`#${id}`)).toHaveLength(1);
   });
 });

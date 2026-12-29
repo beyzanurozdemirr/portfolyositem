@@ -1,96 +1,81 @@
+import React, { useRef } from 'react';
 import styled, { css } from 'styled-components';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 
-/* Sayfa genelinde paylaşılan temel parçalar */
+/* Sayfa genelinde paylaşılan parçalar */
+
+export const ease = [0.22, 1, 0.36, 1];
+export const external = { target: '_blank', rel: 'noopener noreferrer' };
 
 export const Container = styled.div`
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  padding: 0 clamp(1.25rem, 4.5vw, 4rem);
 `;
 
 export const Section = styled.section`
   position: relative;
-  padding: clamp(5rem, 11vw, 9rem) 0;
+  padding: clamp(6rem, 14vw, 12rem) 0;
 `;
 
-export const SectionTitle = styled.h2`
-  font-size: clamp(2.9rem, 6vw, 4.5rem);
-  text-shadow: 0 0 18px rgba(123, 77, 255, 0.55), 0 0 42px rgba(47, 123, 255, 0.35);
-`;
-
-export const Lead = styled.p`
-  max-width: 52ch;
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-`;
-
-/* Cam panel: ince ışıklı kenar, arkası bulanık */
 export const glass = css`
-  background: rgba(15, 11, 36, 0.74);
+  background: rgba(36, 35, 45, 0.66);
   border: 1px solid var(--edge);
-  border-radius: 16px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 30px 80px -40px rgba(91, 47, 224, 0.6);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 40px 80px -50px rgba(0, 0, 0, 0.9);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 `;
 
-/* İçi boş, ışıklı çizgiyle yazılan harfler */
-export const outlineText = css`
-  color: #0A0719; /* dolgu çizginin üstüne boyanır, harf içindeki ek yerleri görünmez */
-  -webkit-text-stroke: max(2.5px, 0.03em) var(--accent);
-  paint-order: stroke fill;
-`;
+/* ---------- Düğmeler ---------- */
 
 const buttonBase = css`
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 48px;
-  padding: 0.7rem 1.4rem;
+  gap: 0.65rem;
+  min-height: 54px;
+  padding: 0.8rem 1.6rem;
+  overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 12px;
-  color: var(--text);
-  font-weight: 600;
+  border-radius: 999px;
+  font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
-  transition: transform 0.16s var(--ease), box-shadow 0.2s, background-color 0.16s, border-color 0.16s;
+  transition: box-shadow 0.35s, background-color 0.25s, border-color 0.25s;
 
-  svg { font-size: 1.15em; flex-shrink: 0; }
-
-  @media (hover: hover) { &:hover { transform: translateY(-1px); } }
-  &:active { transform: scale(0.98); }
+  svg { flex-shrink: 0; font-size: 1.1em; }
 `;
 
-const primaryButton = css`
+export const primaryButton = css`
   ${buttonBase}
   color: #fff;
-  background: linear-gradient(120deg, #6D3DFF 0%, #3A5CFF 70%, #2F63F5 100%);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 22px -8px rgba(109, 61, 255, 0.85);
+  background: linear-gradient(110deg, #6A48E0, var(--violet) 55%, #5666EE);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 14px 40px -16px var(--violet);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+    transform: translateX(-100%);
+  }
 
   @media (hover: hover) {
-    &:hover {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px var(--edge-strong),
-        0 10px 34px -6px rgba(109, 61, 255, 0.95);
-    }
+    &:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 20px 56px -14px var(--accent); }
+    &:hover::after { transform: translateX(100%); transition: transform 0.8s var(--ease); }
   }
 `;
 
-const secondaryButton = css`
+export const secondaryButton = css`
   ${buttonBase}
-  background: rgba(20, 15, 46, 0.72);
-  border-color: rgba(164, 135, 255, 0.32);
+  background: rgba(36, 35, 45, 0.72);
+  border-color: rgba(167, 139, 250, 0.3);
 
   @media (hover: hover) {
-    &:hover {
-      background: rgba(43, 34, 86, 0.85);
-      border-color: var(--edge-strong);
-      box-shadow: 0 0 24px -8px rgba(123, 77, 255, 0.7);
-    }
+    &:hover { border-color: var(--accent); background: rgba(118, 86, 232, 0.28); }
   }
 `;
 
@@ -98,19 +83,134 @@ export const PrimaryLink = styled.a`${primaryButton}`;
 export const PrimaryButton = styled.button`${primaryButton}`;
 export const SecondaryLink = styled.a`${secondaryButton}`;
 
-const offsets = { up: { y: 50 }, left: { x: -50 }, right: { x: 50 } };
+export const IconLink = styled.a`
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 50%;
+  background: rgba(36, 35, 45, 0.72);
+  font-size: 1.25rem;
+  transition: border-color 0.25s, background-color 0.25s, color 0.25s;
 
-/* Ekrana ilk girişte bir kez, verilen yönden gelir. Hareket azaltma tercihinde yalnızca opaklık değişir. */
+  &:hover { border-color: var(--accent); background: rgba(118, 86, 232, 0.28); }
+`;
+
+/* İmleç yaklaşınca içeriğini hafifçe kendine çeken sarmalayıcı */
+export const Magnetic = ({ children, strength = 0.28 }) => {
+    const reducedMotion = useReducedMotion();
+    const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });
+    const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 16, mass: 0.4 });
+
+    const onMove = (e) => {
+        if (reducedMotion || e.pointerType !== 'mouse') return;
+        const box = e.currentTarget.getBoundingClientRect();
+        x.set((e.clientX - box.left - box.width / 2) * strength);
+        y.set((e.clientY - box.top - box.height / 2) * strength);
+    };
+    const reset = () => {
+        x.set(0);
+        y.set(0);
+    };
+
+    return (
+        <motion.span style={{ display: 'inline-flex', x, y }} onPointerMove={onMove} onPointerLeave={reset}>
+            {children}
+        </motion.span>
+    );
+};
+
+/* ---------- Girişler ---------- */
+
+const entrances = {
+    up: { y: 70, rotateX: 14 },
+    left: { x: -80, rotateY: 12 },
+    right: { x: 80, rotateY: -12 },
+    zoom: { scale: 0.86 },
+};
+
+/* Ekrana ilk girişte bir kez, derinlikle birlikte gelir. */
 export const Reveal = ({ from = 'up', delay = 0, children, ...props }) => (
     <motion.div
-        initial={{ opacity: 0, ...offsets[from] }}
-        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        initial={{ opacity: 0, filter: 'blur(10px)', transformPerspective: 1100, ...entrances[from] }}
+        whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 1, delay, ease }}
         {...props}
     >
         {children}
     </motion.div>
 );
 
-export const external = { target: '_blank', rel: 'noopener noreferrer' };
+const Mask = styled.span`
+  display: inline-block;
+  overflow: hidden;
+  /* Ü, Ş, ğ gibi harflerin noktası ve kuyruğu kesilmesin */
+  padding: 0.18em 0.06em 0.22em 0;
+  margin: -0.18em -0.06em -0.22em 0;
+  vertical-align: top;
+`;
+
+/* Kelimeleri maskenin altından sırayla yükselen başlık */
+export const RisingText = ({ text, level = 2, delay = 0, className, ...props }) => {
+    const Tag = motion[`h${level}`];
+    return (
+        <Tag
+            className={className}
+            aria-label={text}
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ staggerChildren: 0.08, delayChildren: delay }}
+            {...props}
+        >
+            {text.split(' ').map((word, i) => (
+                // Kelimeler tekrar edebildiği için sıra numarası anahtarın parçası
+                <React.Fragment key={`${word}${i}`}>
+                    <Mask aria-hidden="true">
+                        <motion.span
+                            style={{ display: 'inline-block' }}
+                            variants={{ hidden: { y: '160%', rotate: 5 }, shown: { y: 0, rotate: 0 } }}
+                            transition={{ duration: 0.95, ease }}
+                        >
+                            {word}
+                        </motion.span>
+                    </Mask>
+                    {' '}
+                </React.Fragment>
+            ))}
+        </Tag>
+    );
+};
+
+export const SectionTitle = styled(RisingText)`
+  font-size: clamp(2.3rem, 6.4vw, 5.6rem);
+`;
+
+const Word = ({ children, progress, range, still }) => {
+    const opacity = useTransform(progress, range, [0.16, 1]);
+    return <motion.span style={still ? undefined : { opacity }}>{children} </motion.span>;
+};
+
+/* Kaydırdıkça kelime kelime aydınlanan metin */
+export const ScrollText = ({ children: text, className }) => {
+    const ref = useRef(null);
+    const reducedMotion = useReducedMotion();
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.55'] });
+    const words = text.split(' ');
+    return (
+        <p ref={ref} className={className}>
+            {words.map((word, i) => (
+                <Word
+                    key={`${word}${i}`}
+                    progress={scrollYProgress}
+                    range={[i / words.length, Math.min(1, (i + 2) / words.length)]}
+                    still={reducedMotion}
+                >
+                    {word}
+                </Word>
+            ))}
+        </p>
+    );
+};

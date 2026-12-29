@@ -8,9 +8,9 @@ import quiz from '../assets/projects/milyoner.webp';
 
 /*
  * Yeni proje eklemek için listeye bir kayıt eklemen yeterli; Yetenekler'deki ağ da buradan çizilir.
- *   images       : en fazla iki ekran görüntüsü (ilki önde durur); span: tek görselin genişliği (%)
- *   illustration : ekran görüntüsü yoksa ProjectCard içindeki bir çizimin adı
- *   large        : öne çıkan proje; kartsız, geniş görünür (images gerekir)
+ *   images       : en fazla iki ekran görüntüsü (ilki önde durur)
+ *   illustration : ekran görüntüsü yoksa ProjectPanel içindeki bir çizimin adı
+ *   theme        : sahnenin rengi (tone) ve koyu zemini (ground)
  *   graph        : Yetenekler'deki ağda gösterilecek teknolojiler
  *   github       : depo herkese açıksa adresi; yoksa kartta "Kaynak kodu özel" yazar
  *   liveLink     : varsa "Canlı" bağlantısı eklenir
@@ -18,13 +18,13 @@ import quiz from '../assets/projects/milyoner.webp';
 export const projects = [
     {
         id: 'staj-yonetim',
+        theme: { tone: '#4C7DFF', ground: '#151B30' },
         title: 'Staj Yönetim Sistemi',
         shortTitle: 'Staj Yönetimi',
         description:
             'Bölümün staj sürecini baştan sona yürüten web uygulaması. Yapay zekâ, öğrencinin formunu 25 maddede ön denetimden geçiriyor; son kararı komisyon veriyor. Tarih hesabı gibi kesin kuralları model değil, kod uyguluyor.',
         techStack: ['Python', 'Django', 'PostgreSQL', 'OpenAI API', 'Docker'],
         graph: ['Python', 'Django', 'PostgreSQL'],
-        large: true,
         images: [
             { src: internHome, width: 1400, height: 875, alt: 'Komisyonun genel bakış sayfası: bekleyen işler ve inceleme sırası' },
             { src: internReview, width: 1400, height: 875, alt: 'Bir başvurunun belgesi ve staj defterinin yapay zekâ özeti' },
@@ -32,13 +32,13 @@ export const projects = [
     },
     {
         id: 'game-jam',
+        theme: { tone: '#8B5CF6', ground: '#1C1533' },
         title: 'BAÜN Game Jam Platformu',
         shortTitle: 'Game Jam Platformu',
         description:
             'Oyun geliştirme kampı ve game jam için yönetim platformu: başvuru, takım kurma, oyun yükleme ve ağırlıklı jüri puanlaması. Yüklenen oyunlar doğrudan tarayıcıda oynanıyor.',
         techStack: ['TypeScript', 'Next.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
         graph: ['TypeScript', 'Next.js', 'PostgreSQL'],
-        large: true,
         images: [
             { src: jamHome, width: 1400, height: 875, alt: 'Platformun ana sayfası' },
             { src: jamArchive, width: 1400, height: 875, alt: 'Geçmiş etkinliklerin arşivi' },
@@ -46,6 +46,7 @@ export const projects = [
     },
     {
         id: 'makine-arizasi',
+        theme: { tone: '#5BB8F0', ground: '#15202C' },
         title: 'Makine Arızası Sınıflandırma',
         shortTitle: 'Makine Arızası',
         description:
@@ -57,6 +58,7 @@ export const projects = [
     },
     {
         id: 'atik-ayristirma',
+        theme: { tone: '#4CC38A', ground: '#13231E' },
         title: 'Otonom Atık Ayrıştırma',
         shortTitle: 'Atık Ayrıştırma',
         description:
@@ -68,6 +70,7 @@ export const projects = [
     },
     {
         id: 'musteri-kaybi',
+        theme: { tone: '#2DC4D6', ground: '#122329' },
         title: 'Müşteri Kaybı Analizi',
         shortTitle: 'Müşteri Kaybı',
         description:
@@ -75,10 +78,11 @@ export const projects = [
         techStack: ['Python', 'scikit-learn', 'Pandas'],
         graph: ['Python', 'scikit-learn'],
         github: 'https://github.com/beyzanurozdemirr/telco-customer-churn',
-        images: [{ src: churn, width: 535, height: 469, span: 60, alt: 'K-Means ile bulunan üç müşteri grubu' }],
+        images: [{ src: churn, width: 535, height: 469, alt: 'K-Means ile bulunan üç müşteri grubu' }],
     },
     {
         id: 'milyoner',
+        theme: { tone: '#E3A84A', ground: '#251D14' },
         title: 'Kim Milyoner Olmak İster?',
         shortTitle: 'Milyoner',
         description:
