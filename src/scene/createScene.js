@@ -43,7 +43,7 @@ export function createScene(canvas, { lite, still }) {
     pmrem.dispose();
     const key = new THREE.PointLight('#a48cff', 120, 0, 1.9);
     key.position.set(-3.5, 4, 5);
-    const rim = new THREE.PointLight('#5f6dff', 62, 0, 1.9);
+    const rim = new THREE.PointLight('#8a7dff', 62, 0, 1.9);
     rim.position.set(6, -3, -2);
     const pointerLight = new THREE.PointLight('#cbbaff', 26, 7, 1.6);
     scene.add(key, rim, pointerLight);
@@ -62,7 +62,7 @@ export function createScene(canvas, { lite, still }) {
 
     const palette = {
         graphite: new THREE.Color('#3a3750'), violet: new THREE.Color('#7656e8'),
-        lavender: new THREE.Color('#a78bfa').multiplyScalar(1.7), blue: new THREE.Color('#5b7cff'),
+        lavender: new THREE.Color('#a78bfa').multiplyScalar(1.25), blue: new THREE.Color('#5b7cff'),
     };
     const phase = new Float32Array(count);
     const drift = new Float32Array(count * 3);
@@ -87,7 +87,7 @@ export function createScene(canvas, { lite, still }) {
     if (!lite) {
         composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
         composer.addPass(new RenderPass(scene, camera));
-        composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.38, 0.7, 0.72));
+        composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.16, 0.45, 0.85));
         composer.addPass(new OutputPass());
     }
 
