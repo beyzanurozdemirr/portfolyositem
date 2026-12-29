@@ -1,17 +1,17 @@
 import internHome from '../assets/projects/staj-genel.webp';
 import internReview from '../assets/projects/staj-basvuru.webp';
 import jamHome from '../assets/projects/gamejam-ana.webp';
-import jamPanel from '../assets/projects/gamejam-panel.webp';
+import jamArchive from '../assets/projects/gamejam-arsiv.webp';
 import waste from '../assets/projects/atik.webp';
 import churn from '../assets/projects/churn-kume.webp';
 import quiz from '../assets/projects/milyoner.webp';
 
 /*
- * Yeni proje eklemek için listeye bir kayıt eklemen yeterli; ana sayfadaki ağ da buradan çizilir.
+ * Yeni proje eklemek için listeye bir kayıt eklemen yeterli; Yetenekler'deki ağ da buradan çizilir.
  *   images       : en fazla iki ekran görüntüsü (ilki önde durur); span: tek görselin genişliği (%)
  *   illustration : ekran görüntüsü yoksa ProjectCard içindeki bir çizimin adı
- *   large        : satırı tek başına kaplayan geniş kart
- *   graph        : ana sayfadaki ağda gösterilecek teknolojiler
+ *   large        : öne çıkan proje; kartsız, geniş görünür (images gerekir)
+ *   graph        : Yetenekler'deki ağda gösterilecek teknolojiler
  *   github       : depo herkese açıksa adresi; yoksa kartta "Kaynak kodu özel" yazar
  *   liveLink     : varsa "Canlı" bağlantısı eklenir
  */
@@ -40,8 +40,8 @@ export const projects = [
         graph: ['TypeScript', 'Next.js', 'PostgreSQL'],
         large: true,
         images: [
-            { src: jamHome, width: 1400, height: 875, alt: 'Platformun ana sayfası: etkinlik ve geri sayım' },
-            { src: jamPanel, width: 1400, height: 875, alt: 'Organizatör panelindeki etkinlik listesi' },
+            { src: jamHome, width: 1400, height: 875, alt: 'Platformun ana sayfası' },
+            { src: jamArchive, width: 1400, height: 875, alt: 'Geçmiş etkinliklerin arşivi' },
         ],
     },
     {

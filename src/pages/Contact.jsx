@@ -17,7 +17,7 @@ const Grid = styled(Container)`
 const Channels = styled.ul`
   margin-top: 2rem;
 
-  li + li { border-top: 1px solid var(--line); }
+  li + li { border-top: 1px solid rgba(255, 255, 255, 0.1); }
 
   a {
     display: flex;
@@ -28,7 +28,7 @@ const Channels = styled.ul`
     overflow-wrap: anywhere;
     transition: color 0.25s, transform 0.35s var(--ease);
   }
-  a:hover { color: var(--accent-soft); transform: translateX(6px); }
+  a:hover { color: var(--sky); transform: translateX(6px); }
   svg { flex-shrink: 0; color: var(--accent); font-size: 1.3rem; }
 `;
 

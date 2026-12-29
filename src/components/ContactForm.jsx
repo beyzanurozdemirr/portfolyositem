@@ -10,7 +10,7 @@ const Form = styled.form`
   gap: 1.25rem;
   padding: clamp(1.4rem, 3vw, 2.25rem);
 
-  h3 { font-size: 1.3rem; font-weight: 700; }
+  h3 { font-size: 1.6rem; }
 `;
 
 const Field = styled.label`
@@ -22,9 +22,9 @@ const Field = styled.label`
   input, textarea {
     width: 100%;
     padding: 0.85rem 1rem;
-    border: 1px solid #6B6485;
+    border: 1px solid #6A5FA8;
     border-radius: 10px;
-    background: rgba(21, 21, 29, 0.6);
+    background: rgba(7, 5, 20, 0.6);
     font-size: 1rem;
     font-weight: 400;
     transition: border-color 0.25s, box-shadow 0.25s;
@@ -34,12 +34,12 @@ const Field = styled.label`
   input:focus, textarea:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.35);
+    box-shadow: 0 0 0 3px rgba(123, 77, 255, 0.35);
   }
 `;
 
 const Status = styled.p`
-  color: var(--accent-soft);
+  color: var(--sky);
   font-size: 0.95rem;
 
   &:empty { display: none; }

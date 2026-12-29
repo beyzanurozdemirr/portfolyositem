@@ -20,14 +20,14 @@ const Header = styled.header`
     inset: 0;
     z-index: -1;
     opacity: 0;
-    background: rgba(21, 21, 29, 0.72);
+    background: rgba(7, 5, 20, 0.8);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
     transition: opacity 0.35s;
   }
 
   ${({ $solid }) => $solid && css`
-    border-color: var(--line);
+    border-color: rgba(255, 255, 255, 0.07);
     &::before { opacity: 1; }
   `}
 `;
@@ -48,8 +48,10 @@ const Brand = styled.a`
   align-items: center;
   gap: 0.75rem;
   border-radius: 10px;
+  font-family: var(--display);
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  font-stretch: 100%;
   white-space: nowrap;
 
   img {
@@ -75,7 +77,7 @@ const Link = styled.a`
   border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: ${({ $active }) => ($active ? 'var(--accent-soft)' : 'var(--muted)')};
+  color: ${({ $active }) => ($active ? 'var(--text)' : 'var(--muted)')};
   transition: color 0.25s;
 
   &:hover { color: var(--text); }
@@ -88,7 +90,7 @@ const ActiveLine = styled(motion.span)`
   bottom: 0;
   height: 2px;
   border-radius: 2px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--sky));
 `;
 
 const MenuButton = styled.button`
@@ -123,7 +125,7 @@ const MobileMenu = styled(motion.div)`
   max-height: calc(100vh - var(--nav-height));
   overflow-y: auto;
   border-bottom: 1px solid var(--line);
-  background: rgba(21, 21, 29, 0.97);
+  background: rgba(7, 5, 20, 0.97);
 
   @media (min-width: 861px) { display: none; }
 

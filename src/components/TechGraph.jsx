@@ -38,7 +38,7 @@ const buildGraph = () => {
 const Wrap = styled.div`
   position: relative;
   width: 100%;
-  height: clamp(350px, 38vw, 450px);
+  height: 440px;
 `;
 
 const flow = keyframes`
@@ -62,7 +62,7 @@ const Edges = styled.svg`
 `;
 
 const Edge = styled.path`
-  stroke: ${({ $state }) => ($state === 'on' ? 'var(--accent-soft)' : 'var(--accent)')};
+  stroke: ${({ $state }) => ($state === 'on' ? 'var(--sky)' : 'var(--accent)')};
   stroke-width: ${({ $state }) => ($state === 'on' ? 2 : 1.25)};
   opacity: ${({ $state }) => ({ on: 1, off: 0.12, idle: 0.5 }[$state])};
   transition: opacity 0.3s, stroke 0.3s;
@@ -88,8 +88,8 @@ const node = css`
     width: 11px;
     height: 11px;
     border-radius: ${({ $side }) => ($side === 'left' ? '50%' : '3px')};
-    background: ${({ $side }) => ($side === 'left' ? 'var(--accent)' : 'var(--accent-soft)')};
-    box-shadow: 0 0 0 5px rgba(139, 92, 246, ${({ $state }) => ($state === 'on' ? 0.38 : 0.16)});
+    background: ${({ $side }) => ($side === 'left' ? 'var(--accent)' : 'var(--sky)')};
+    box-shadow: 0 0 0 5px rgba(123, 77, 255, ${({ $state }) => ($state === 'on' ? 0.38 : 0.16)});
     transition: box-shadow 0.3s;
   }
 `;
@@ -97,7 +97,7 @@ const node = css`
 const TechNode = styled.button`
   ${node}
   right: calc(${100 - LEFT}% - 5.5px);
-  color: ${({ $state }) => ($state === 'on' ? 'var(--accent-soft)' : 'var(--muted)')};
+  color: ${({ $state }) => ($state === 'on' ? 'var(--sky)' : 'var(--muted)')};
   font-weight: 500;
 `;
 

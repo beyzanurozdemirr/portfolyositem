@@ -12,102 +12,84 @@ export const Container = styled.div`
 
 export const Section = styled.section`
   position: relative;
-  padding: clamp(4rem, 8vw, 6.5rem) 0;
+  padding: clamp(5rem, 11vw, 9rem) 0;
 `;
 
 export const SectionTitle = styled.h2`
-  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
-  font-weight: 800;
+  font-size: clamp(2.9rem, 6vw, 4.5rem);
+  text-shadow: 0 0 18px rgba(123, 77, 255, 0.55), 0 0 42px rgba(47, 123, 255, 0.35);
 `;
 
 export const Lead = styled.p`
-  max-width: 58ch;
+  max-width: 52ch;
   margin-top: 1rem;
   color: var(--muted);
   font-size: clamp(1rem, 1.3vw, 1.125rem);
 `;
 
+/* Cam panel: ince ışıklı kenar, arkası bulanık */
 export const glass = css`
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(248, 250, 252, 0.05);
+  background: rgba(15, 11, 36, 0.74);
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 30px 80px -40px rgba(91, 47, 224, 0.6);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 `;
 
-export const glassHover = css`
-  transition: border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
-
-  @media (hover: hover) {
-    &:hover {
-      border-color: rgba(139, 92, 246, 0.75);
-      box-shadow: var(--glow), inset 0 1px 0 rgba(248, 250, 252, 0.07);
-      transform: translateY(-4px);
-    }
-  }
+/* İçi boş, ışıklı çizgiyle yazılan harfler */
+export const outlineText = css`
+  color: #0A0719; /* dolgu çizginin üstüne boyanır, harf içindeki ek yerleri görünmez */
+  -webkit-text-stroke: max(2.5px, 0.03em) var(--accent);
+  paint-order: stroke fill;
 `;
 
 const buttonBase = css`
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   min-height: 48px;
-  padding: 0.7rem 1.35rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid transparent;
   border-radius: 12px;
-  font-size: 0.975rem;
+  color: var(--text);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  transition: transform 0.25s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s,
-    background-color 0.25s, filter 0.25s;
+  transition: transform 0.16s var(--ease), box-shadow 0.2s, background-color 0.16s, border-color 0.16s;
 
   svg { font-size: 1.15em; flex-shrink: 0; }
+
+  @media (hover: hover) { &:hover { transform: translateY(-1px); } }
   &:active { transform: scale(0.98); }
 `;
 
-export const primaryButton = css`
+const primaryButton = css`
   ${buttonBase}
-  overflow: hidden;
-  color: var(--text);
-  background: linear-gradient(135deg, var(--accent) -20%, var(--accent-deep) 60%);
-  box-shadow: 0 12px 32px -14px rgba(139, 92, 246, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-
-  /* Üzerine gelince soldan sağa geçen hafif parlama */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(105deg, transparent 35%, rgba(248, 250, 252, 0.28) 50%, transparent 65%);
-    transform: translateX(-100%);
-  }
+  color: #fff;
+  background: linear-gradient(120deg, #6D3DFF 0%, #3A5CFF 70%, #2F63F5 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 6px 22px -8px rgba(109, 61, 255, 0.85);
 
   @media (hover: hover) {
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 44px -14px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px var(--edge-strong),
+        0 10px 34px -6px rgba(109, 61, 255, 0.95);
     }
-    &:hover::after { transform: translateX(100%); transition: transform 0.7s var(--ease); }
   }
-
-  &:disabled { filter: saturate(0.4) brightness(0.8); cursor: not-allowed; }
 `;
 
-export const secondaryButton = css`
+const secondaryButton = css`
   ${buttonBase}
-  color: var(--text);
-  background: rgba(37, 34, 56, 0.5);
-  border: 1px solid var(--line);
-
-  svg { color: var(--accent-soft); }
+  background: rgba(20, 15, 46, 0.72);
+  border-color: rgba(164, 135, 255, 0.32);
 
   @media (hover: hover) {
     &:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      background: rgba(139, 92, 246, 0.14);
+      background: rgba(43, 34, 86, 0.85);
+      border-color: var(--edge-strong);
+      box-shadow: 0 0 24px -8px rgba(123, 77, 255, 0.7);
     }
   }
 `;
@@ -115,15 +97,16 @@ export const secondaryButton = css`
 export const PrimaryLink = styled.a`${primaryButton}`;
 export const PrimaryButton = styled.button`${primaryButton}`;
 export const SecondaryLink = styled.a`${secondaryButton}`;
-export const SecondaryButton = styled.button`${secondaryButton}`;
 
-/* Ekrana ilk girişte bir kez görünür. Hareket azaltma tercihinde yalnızca opaklık değişir. */
-export const Reveal = ({ delay = 0, children, ...props }) => (
+const offsets = { up: { y: 50 }, left: { x: -50 }, right: { x: 50 } };
+
+/* Ekrana ilk girişte bir kez, verilen yönden gelir. Hareket azaltma tercihinde yalnızca opaklık değişir. */
+export const Reveal = ({ from = 'up', delay = 0, children, ...props }) => (
     <motion.div
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, ...offsets[from] }}
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
         {...props}
     >
         {children}

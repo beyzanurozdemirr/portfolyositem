@@ -1,6 +1,6 @@
 # Beyza Nur Özdemir | Portfolyo
 
-React (Create React App), styled-components ve Framer Motion ile hazırlanmış kişisel portföy sitesi.
+React (Create React App), styled-components, Framer Motion ve Three.js ile hazırlanmış kişisel portföy sitesi.
 
 ## Çalıştırma
 
@@ -20,4 +20,4 @@ npm run build    # yayın sürümü (build/ klasörü)
 | Yetenekler | `src/data/skills.js` |
 | Renk paleti | `src/styles/GlobalStyle.js` |
 
-Ana sayfadaki teknoloji ağı, `projects.js` içindeki `graph` alanlarından kendiliğinden çizilir.
+Yetenekler bölümündeki teknoloji ağı, `projects.js` içindeki `graph` alanlarından kendiliğinden çizilir.

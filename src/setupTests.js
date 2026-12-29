@@ -4,6 +4,8 @@
 // learn more: https://github.com/testing-library/jest-dom
 import '@testing-library/jest-dom';
 
+jest.mock('./components/universe/scene', () => ({ createUniverse: () => { throw new Error('WebGL yok'); } }));
+
 // jsdom'da bulunmayan tarayıcı özellikleri
 window.IntersectionObserver = class {
   observe() {}
